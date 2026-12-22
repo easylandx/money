@@ -625,16 +625,16 @@ const ny=t=>{const p=Object.fromEntries(F.formatToParts(t).map(x=>[x.type,x.valu
 const events=now=>{const out=[],base=Date.parse(ny(now).d+"T12:00:00Z");for(let i=0;i<10;i++){const d=new Date(base+i*864e5),day=d.toISOString().slice(0,10),w=d.getUTCDay();if(w===0||w===6||HOL.includes(day)||day>"2028-12-31")continue;
 for(const[h,open]of[["09:30",1],[EARLY.includes(day)?"13:00":"16:00",0]])for(const off of["-04:00","-05:00"]){const t=Date.parse(day+"T"+h+":00"+off),n=ny(t);if(n.d===day&&n.h===h){out.push({t,open});break}}}return out};
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-let on=get("money_bell")==="1",ac,rung=get("money_bell_last");
+let on=get("money_bell")==="1",ac,rung=get("money_bell_last"),hid=get("money_bell_hidden")==="1";
 const audio=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac||(ac=new C);ac.state!=="running"&&ac.resume().then(draw).catch(()=>{});return ac};
 const ring=()=>{const a=audio();if(!a)return;window.__rings=(window.__rings||0)+1;const out=a.createDynamicsCompressor();out.connect(a.destination);
 for(let t=0;t<9;t+=.105){const s=a.currentTime+.05+t;[[820,.16],[1650,.12],[2210,.09],[3380,.06],[4520,.03]].forEach(([f,v])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+(t>8.85?1.6:.28));o.connect(g).connect(out);o.start(s);o.stop(s+1.7)})}};
 const box=document.createElement("div");box.id="bell";
 function draw(){const es=window.moneyLang==="es",L=(a,b)=>es?b:a,e=events(Date.now()).find(x=>x.t>Date.now());
 const when=e?new Date(e.t).toLocaleString(es?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
-const h='<button data-a="on">🔔 '+(on?L("Bell on","Campana activada"):L("Bell off","Campana apagada"))+'</button><button data-a="test">▶ '+L("Opening","Apertura")+'</button><button data-a="test">▶ '+L("Closing","Cierre")+'</button><span>'+(e?L(e.open?"Next opening: ":"Next close: ",e.open?"Próxima apertura: ":"Próximo cierre: ")+when:"")+(on&&ac?.state!=="running"?" · "+L("tap the page to allow sound","toca la página para permitir el sonido"):"")+"</span>";
+const h=hid?'<button data-a="hide" aria-label="'+L("Show bell panel","Mostrar la campana")+'">🔔</button>':'<button data-a="on">🔔 '+(on?L("Bell on","Campana activada"):L("Bell off","Campana apagada"))+'</button><button data-a="test">▶ '+L("Opening","Apertura")+'</button><button data-a="test">▶ '+L("Closing","Cierre")+'</button><span>'+(e?L(e.open?"Next opening: ":"Next close: ",e.open?"Próxima apertura: ":"Próximo cierre: ")+when:"")+(on&&ac?.state!=="running"?" · "+L("tap the page to allow sound","toca la página para permitir el sonido"):"")+'</span><button data-a="hide" aria-label="'+L("Hide bell panel","Ocultar la campana")+'">✕</button>';
 if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}}
-box.onclick=ev=>{const a=ev.target.dataset.a;if(a==="on"){on=!on;put("money_bell",on?"1":"0");on&&audio()}if(a==="test")ring();draw()};
+box.onclick=ev=>{const a=ev.target.dataset.a;if(a==="on"){on=!on;put("money_bell",on?"1":"0");on&&audio()}if(a==="test")ring();if(a==="hide"){hid=!hid;put("money_bell_hidden",hid?"1":"0")}draw()};
 addEventListener("pointerdown",()=>on&&audio());
 const tick=()=>{const now=Date.now(),e=events(now).find(x=>now>=x.t&&now-x.t<6e4);if(on&&e&&rung!==String(e.t)&&ac?.state==="running"){rung=String(e.t);put("money_bell_last",rung);ring()}draw()};
 document.body.appendChild(box);on&&audio();tick();setInterval(tick,1000);
