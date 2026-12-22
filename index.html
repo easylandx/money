@@ -286,14 +286,14 @@ for(let k=0;k<2;k++){try{const j=await(await fetch(`https://api.twelvedata.com/t
 alive.current&&setBusy(fails?"!":"")};
 const row=s=>{const c=chg[s],m=SYM[s],isF=fav.includes(s);return x.jsxs("div",{className:`symrow ${s===cur?"bg-emerald-700 text-white":""}`,children:[
 x.jsx("button",{className:"star","aria-label":(es?"Favorito ":"Favourite ")+s,"aria-pressed":isF,onClick:()=>setFav(f=>isF?f.filter(v=>v!==s):[...f,s]),children:isF?"★":"☆"}),
-x.jsxs("button",{className:"pickb",onClick:()=>pick(s),children:[x.jsx("b",{children:s}),m&&x.jsx("span",{className:"block text-xs",children:m[0]}),m&&m[1]===3&&x.jsx("span",{className:"risk",children:es?"3x, alto riesgo":"3x, high risk"})]}),
-c&&x.jsx("span",{className:"chg",style:{background:c.p>=0?"#15803d":"#b91c1c"},children:(c.p>=0?"+":"")+c.p.toFixed(1)+"%"}),
+x.jsxs("button",{className:"pickb",onClick:()=>pick(s),children:[x.jsx("b",{children:s}),m&&x.jsx("span",{className:"block text-xs",children:m[0]}),m&&m[1]===3&&x.jsx("span",{className:"risk",children:es?"3x, alto riesgo":"3x, high risk"}),c&&x.jsx("span",{className:"chg",style:{background:c.p>=0?"#15803d":"#b91c1c"},children:(c.p>=0?"+":"")+c.p.toFixed(1)+"%"}),
+]}),
 x.jsx("button",{className:"hide","aria-label":(es?"Quitar ":"Remove ")+s,onClick:()=>{setHid(h=>[...h,s]),setFav(f=>f.filter(v=>v!==s))},children:"✕"})]},s)};
 const group=(title,list)=>list.length?x.jsxs("div",{children:[x.jsx("p",{className:"symh",children:title}),list.map(row)]},title):null;
 const names=es?["Índices y ETF","Acciones","Divisas","Fondos 3x apalancados","Otros"]:["Indexes and ETFs","Stocks","Currencies","3x leveraged funds","Other"];
 return x.jsxs("div",{children:[
 group(es?"★ Favoritos":"★ Favourites",shown.filter(s=>fav.includes(s))),
-group(es?"Recientes":"Recent",rec.filter(s=>s!==cur&&!fav.includes(s)&&!hid.includes(s)).slice(0,3)),
+group(es?"Recientes":"Recent",rec.filter(s=>!fav.includes(s)&&(s===cur||!hid.includes(s))).slice(0,4)),
 names.map((n,g)=>group(n,shown.filter(s=>!fav.includes(s)&&(SYM[s]?SYM[s][1]:4)===g))),
 x.jsx("button",{type:"button",className:"fy w-full",disabled:!td||(busy&&busy!=="!"),onClick:load,children:busy&&busy!=="!"?(es?"Cargando ":"Loading ")+busy+"…":es?"📊 Cambio diario":"📊 Daily change"}),
 busy==="!"&&x.jsx("p",{className:"text-xs",children:es?"Algunos símbolos no tienen datos disponibles.":"Some symbols have no data available."}),
@@ -615,6 +615,6 @@ window.moneyAll=list=>box("<h2>"+L("All strategies","Todas las estrategias")+"</
 window.moneyCoach=()=>{if(!window.isPro?.())return box("<p>"+L("Demo trade added to your journal. The AI coach needs Pro.","Operación demo añadida al diario. El tutor IA necesita Pro.")+"</p>");const hit=r=>[...document.querySelectorAll("button")].find(b=>r.test(b.textContent));setTimeout(()=>{hit(/^\W*(Learn|Aprender)\b/)?.click();setTimeout(()=>hit(/Critique my trade journal|Revisar mi diario/)?.click(),500)},200)};
 })();</script>
 <style>.fy{background:#facc15!important;color:#111!important;font-weight:700;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}#funDlg{max-width:min(420px,92vw);border:2px solid #facc15;border-radius:12px;background:#0f172a;color:#fff;padding:18px}</style>
-<style>.symrow{display:flex;align-items:center;gap:4px;border-radius:8px;padding:2px}.symrow .pickb{flex:1;min-width:0;text-align:left}.symrow .star{color:#facc15;font-size:20px;width:26px}.symrow .hide{opacity:.5;width:22px}.symrow .chg{font-size:11px;color:#fff;border-radius:6px;padding:1px 4px}.symrow .risk{display:inline-block;background:#facc15;color:#111;font-size:10px;font-weight:800;border-radius:4px;padding:0 4px}.symh{font-size:11px;font-weight:800;text-transform:uppercase;color:#facc15;margin:10px 0 2px}</style>
+<style>.symrow{display:flex;align-items:center;gap:4px;border-radius:8px;padding:2px}.symrow .pickb{flex:1;min-width:0;text-align:left}.symrow .star{color:#facc15;font-size:20px;width:26px}.symrow .hide{opacity:.5;width:22px}.symrow .chg{display:block;width:max-content;margin-top:2px;font-size:11px;color:#fff;border-radius:6px;padding:1px 4px}.symrow .risk{display:inline-block;background:#facc15;color:#111;font-size:10px;font-weight:800;border-radius:4px;padding:0 4px}.symh{font-size:11px;font-weight:800;text-transform:uppercase;color:#facc15;margin:10px 0 2px}</style>
 </head>
 <body><div id="root"></div></body></html>
