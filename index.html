@@ -616,4 +616,27 @@ window.moneyCoach=()=>{if(!window.isPro?.())return box("<p>"+L("Demo trade added
 <style>.fy{background:#facc15!important;color:#111!important;font-weight:700;border:0;border-radius:8px;padding:8px 12px;cursor:pointer}#funDlg{max-width:min(420px,92vw);border:2px solid #facc15;border-radius:12px;background:#0f172a;color:#fff;padding:18px}</style>
 <style>.symrow{display:flex;align-items:center;gap:4px;border-radius:8px;padding:2px}.symrow .pickb{flex:1;min-width:0;text-align:left}.symrow .star{color:#facc15;font-size:20px;width:26px}.symrow .hide{opacity:.5;width:22px}.symrow .chg{display:block;width:max-content;margin-top:2px;font-size:11px;color:#fff;border-radius:6px;padding:1px 4px}.symrow .risk{display:inline-block;background:#facc15;color:#111;font-size:10px;font-weight:800;border-radius:4px;padding:0 4px}button.symh{display:flex;justify-content:space-between;width:100%;padding:8px 6px;background:none;border:0;border-bottom:1px solid #334155;cursor:pointer}.symh{font-size:11px;font-weight:800;text-transform:uppercase;color:#facc15;margin:10px 0 2px}</style>
 </head>
-<body><div id="root"></div></body></html>
+<body><div id="root"></div><style>#bell{position:fixed;left:12px;bottom:12px;z-index:40;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0f172a;color:#fff;border:2px solid #facc15;border-radius:12px;padding:6px 10px;font-size:12px}#bell button{background:#facc15;color:#111;font-weight:700;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}body{padding-bottom:70px}</style>
+<script>(()=>{
+const HOL="2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24 2028-01-17 2028-02-21 2028-04-14 2028-05-29 2028-06-19 2028-07-04 2028-09-04 2028-11-23 2028-12-25 2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26".split(" "),
+EARLY="2026-11-27 2026-12-24 2027-11-26 2028-07-03 2028-11-24".split(" ");
+const F=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+const ny=t=>{const p=Object.fromEntries(F.formatToParts(t).map(x=>[x.type,x.value]));return{d:p.year+"-"+p.month+"-"+p.day,h:p.hour+":"+p.minute}};
+const events=now=>{const out=[],base=Date.parse(ny(now).d+"T12:00:00Z");for(let i=0;i<10;i++){const d=new Date(base+i*864e5),day=d.toISOString().slice(0,10),w=d.getUTCDay();if(w===0||w===6||HOL.includes(day)||day>"2028-12-31")continue;
+for(const[h,open]of[["09:30",1],[EARLY.includes(day)?"13:00":"16:00",0]])for(const off of["-04:00","-05:00"]){const t=Date.parse(day+"T"+h+":00"+off),n=ny(t);if(n.d===day&&n.h===h){out.push({t,open});break}}}return out};
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let on=get("money_bell")==="1",ac,rung=get("money_bell_last");
+const audio=()=>{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac||(ac=new C);ac.state!=="running"&&ac.resume().then(draw).catch(()=>{});return ac};
+const ring=()=>{const a=audio();if(!a)return;window.__rings=(window.__rings||0)+1;const out=a.createDynamicsCompressor();out.connect(a.destination);
+for(let t=0;t<9;t+=.105){const s=a.currentTime+.05+t;[[820,.16],[1650,.12],[2210,.09],[3380,.06],[4520,.03]].forEach(([f,v])=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+(t>8.85?1.6:.28));o.connect(g).connect(out);o.start(s);o.stop(s+1.7)})}};
+const box=document.createElement("div");box.id="bell";
+function draw(){const es=window.moneyLang==="es",L=(a,b)=>es?b:a,e=events(Date.now()).find(x=>x.t>Date.now());
+const when=e?new Date(e.t).toLocaleString(es?"es-ES":"en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
+const h='<button data-a="on">🔔 '+(on?L("Bell on","Campana activada"):L("Bell off","Campana apagada"))+'</button><button data-a="test">▶ '+L("Opening","Apertura")+'</button><button data-a="test">▶ '+L("Closing","Cierre")+'</button><span>'+(e?L(e.open?"Next opening: ":"Next close: ",e.open?"Próxima apertura: ":"Próximo cierre: ")+when:"")+(on&&ac?.state!=="running"?" · "+L("tap the page to allow sound","toca la página para permitir el sonido"):"")+"</span>";
+if(box.dataset.h!==h){box.dataset.h=h;box.innerHTML=h}}
+box.onclick=ev=>{const a=ev.target.dataset.a;if(a==="on"){on=!on;put("money_bell",on?"1":"0");on&&audio()}if(a==="test")ring();draw()};
+addEventListener("pointerdown",()=>on&&audio());
+const tick=()=>{const now=Date.now(),e=events(now).find(x=>now>=x.t&&now-x.t<6e4);if(on&&e&&rung!==String(e.t)&&ac?.state==="running"){rung=String(e.t);put("money_bell_last",rung);ring()}draw()};
+document.body.appendChild(box);on&&audio();tick();setInterval(tick,1000);
+})();</script>
+</body></html>
