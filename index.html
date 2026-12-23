@@ -673,4 +673,16 @@ setInterval(check,6e4);check();
 <style>#top #clk{font-size:15px;gap:5px}#top #clk b{padding:6px}@media(max-width:520px){#top #clk{font-size:13px;gap:2px}#top #clk b{padding:6px 2px}#top{gap:2px}#top>button.truncate{flex:0 0 22px;width:22px;height:22px;padding:0;font-size:0;border-radius:50%;text-overflow:clip}#top>button.truncate::before{content:"📡";font-size:12px}#top button.px-3{padding-left:4px;padding-right:4px}#top a[aria-label]{width:24px!important;height:24px!important}#top>a:first-child img{width:28px;height:28px}}@media(max-width:380px){#top{gap:1px}#top #clk{font-size:11.5px}#top #clk b{padding:6px 1px}#top button.px-3{font-size:11px;padding-left:2px;padding-right:2px}}</style>
 <script>(()=>{const o={hour:"2-digit",minute:"2-digit",hourCycle:"h23"},ny=new Intl.DateTimeFormat("en-GB",{...o,timeZone:"America/New_York"}),lo=new Intl.DateTimeFormat("en-GB",o),z=Intl.DateTimeFormat().resolvedOptions().timeZone||"",code=z.includes("/")?z.split("/").pop().replace(/_/g,"").slice(0,3).toUpperCase():"LOC";
 setInterval(()=>{const e=document.getElementById("clk");if(!e)return;const d=new Date(),h='<b class="n" title="New York">NY<i>C</i> '+ny.format(d)+'</b><b class="l" title="Local">'+code+' '+lo.format(d)+"</b>";if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}},500)})();</script>
+<style>@media(max-width:640px){
+header#top{flex-wrap:wrap!important;gap:6px!important;row-gap:10px!important}
+#top::after{content:"";order:1;flex-basis:100%;height:0;margin-top:-10px}
+#top>a:first-child{flex:0 0 48px!important;height:48px;justify-content:center}#top>a:first-child img{width:48px!important;height:48px!important}#top h1{display:none!important}
+#top>a[aria-label]{flex:0 0 48px!important;width:48px!important;height:48px!important;margin:0!important}#top>a[aria-label] svg{width:28px;height:28px}
+header#top #clk{flex:1!important;display:flex;gap:8px!important;font-size:16px!important}
+header#top #clk b{flex:1;display:flex;align-items:center;justify-content:center;height:48px;padding:0!important;border-radius:10px}
+header#top>button{order:2;flex:1 1 0!important;width:auto!important;min-width:40px!important;height:48px!important;display:flex;align-items:center;justify-content:center;padding:0!important;margin:0!important;border-radius:12px!important;font-size:16px!important;line-height:1!important;border:1px solid #94a3b866}
+header#top>button svg,header#top>button img{width:28px;height:28px}
+header#top>button.truncate{font-size:0!important;border-color:#f59e0b}header#top>button.truncate::before{content:"📡";font-size:22px}
+header#top>button[aria-label="Help"],header#top>button[aria-label="Ayuda"]{font-size:24px!important}
+}</style>
 </body></html>
