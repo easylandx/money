@@ -623,7 +623,7 @@ window.moneyCoach=()=>{if(!window.isPro?.())return box("<p>"+L("Demo trade added
 .symrow .risk{background:none;border:1px solid #d97706;color:#d97706;font-weight:600}
 .sims>summary{cursor:pointer;font-weight:700}.sims[open]>summary{margin-bottom:12px}</style>
 </head>
-<body><div id="root"></div><style>#bell{width:max-content;box-sizing:border-box;margin:10px 12px 0;max-width:calc(100% - 24px);display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0f172a;color:#fff;border:2px solid #facc15;border-radius:12px;padding:6px 10px;font-size:12px}#bell button{background:#facc15;color:#111;font-weight:700;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}body{padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<body><div id="root"></div><style>#bell{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;max-width:calc(100vw - 24px);display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#0f172a;color:#fff;border:2px solid #facc15;border-radius:12px;padding:6px 10px;font-size:12px}#bell button{background:#facc15;color:#111;font-weight:700;border:0;border-radius:8px;padding:5px 9px;cursor:pointer}body{padding-bottom:70px}</style>
 <script>(()=>{
 const HOL="2026-12-25 2027-01-01 2027-01-18 2027-02-15 2027-03-26 2027-05-31 2027-06-18 2027-07-05 2027-09-06 2027-11-25 2027-12-24 2028-01-17 2028-02-21 2028-04-14 2028-05-29 2028-06-19 2028-07-04 2028-09-04 2028-11-23 2028-12-25 2026-01-01 2026-01-19 2026-02-16 2026-04-03 2026-05-25 2026-06-19 2026-07-03 2026-09-07 2026-11-26".split(" "),
 EARLY="2026-11-27 2026-12-24 2027-11-26 2028-07-03 2028-11-24".split(" ");
@@ -647,7 +647,7 @@ addEventListener("pointerdown",()=>(on||window.moneyAlerts?.count())&&audio());
 window.moneyBeep=()=>{const a=audio();if(!a)return;[0,.3,.6].forEach(t=>{const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+.05+t;o.frequency.value=1200;g.gain.setValueAtTime(.3,s);g.gain.exponentialRampToValueAtTime(.001,s+.22);o.connect(g).connect(a.destination);o.start(s);o.stop(s+.25)})};
 window.moneyShowBell=()=>{hid=false;draw()};
 const tick=()=>{const now=Date.now(),e=events(now).find(x=>now>=x.t&&now-x.t<6e4);if(on&&e&&rung!==String(e.t)&&ac?.state==="running"){rung=String(e.t);put("money_bell_last",rung);ring()}draw()};
-document.body.prepend(box);on&&audio();tick();setInterval(tick,1000);
+document.body.appendChild(box);on&&audio();tick();setInterval(tick,1000);
 })();</script>
 <dialog id="alDlg" style="max-width:min(420px,92vw);border:2px solid #facc15;border-radius:12px;background:#0f172a;color:#fff;padding:18px;font-size:14px"></dialog>
 <style>#alDlg input,#alDlg select{background:#fff;color:#111;border-radius:6px;padding:6px;width:100%;margin:3px 0}#alDlg p{margin:8px 0}</style>
