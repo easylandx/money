@@ -96,7 +96,7 @@ function show(first){hush();const id=run,[t,get,en,sp]=S[i],text=tx(en,sp);unlit
 const locked=(t===1||t===4)&&!window.isPro(),view=locked?0:t;
 if(view!==tab){nav()[view]?.click();tab=view}
 bar.querySelector("p").textContent=text;bar.querySelector("small").textContent=(i+1)+" / "+S.length;labels();
-const mark=()=>{if(!bar)return;unlit();lit=locked?nav()[t]:get();if(lit){const o=lit.closest("#bkT");if(o&&!o.open){o.open=true;o.dataset.demoOpen="1"}if(lit.tagName==="DETAILS"&&!lit.open){lit.open=true;lit.dataset.demoOpen="1"}lit.classList.add("demo-lit");scrollTo({top:Math.max(0,lit.getBoundingClientRect().top+scrollY-12),behavior:"smooth"})}};
+const mark=()=>{if(!bar)return;unlit();lit=locked?nav()[t]:get();if(lit){const o=lit.closest("#bkT");if(o&&!o.open){o.open=true;o.dataset.demoOpen="1"}if(lit.tagName==="DETAILS"&&!lit.open){lit.open=true;lit.dataset.demoOpen="1"}lit.classList.add("demo-lit");scrollTo({top:Math.max(0,lit.getBoundingClientRect().top+scrollY-12-(lit.closest("header,nav")?0:(document.querySelector("#top+nav,#top~nav")?.getBoundingClientRect().bottom||0))),behavior:"smooth"})}};
 if(first){mark();speak(text)}else timer=setTimeout(()=>{if(id===run){mark();speak(text)}},600)}
 function move(n){if(i+n>=S.length)return stop();i=Math.max(0,i+n);show()}
 window.startDemo=()=>{stop();i=0;paused=false;voice=true;
@@ -685,4 +685,8 @@ header#top>button svg,header#top>button img{width:28px;height:28px}
 header#top>button.truncate{font-size:0!important;border-color:#f59e0b}header#top>button.truncate::before{content:"📡";font-size:22px}
 header#top>button[aria-label="Help"],header#top>button[aria-label="Ayuda"]{font-size:24px!important}
 }</style>
+<style>#top,#top~nav{position:sticky;z-index:30;background:var(--pin);box-shadow:0 0 0 12px var(--pin)}:root{--pin:#f1f5f9}:root.dark{--pin:#020617}
+#top{top:calc(env(safe-area-inset-top,0px) + 10px)}#top~nav{top:calc(env(safe-area-inset-top,0px) + 10px + var(--hh,44px) + var(--gap,12px));clip-path:inset(-12px -12px -8px -12px)}
+html{scroll-padding-top:200px}</style>
+<script>(()=>{let seen;const fit=()=>{const h=document.getElementById("top"),n=h&&h.parentElement.querySelector(":scope>nav");if(!n)return;const d=document.documentElement.style;d.setProperty("--hh",h.offsetHeight+"px");d.setProperty("--gap",parseFloat(getComputedStyle(n).marginTop)+"px");d.setProperty("--pin",getComputedStyle(document.body).backgroundColor);if(seen!==h){seen=h;new ResizeObserver(fit).observe(h)}};new MutationObserver(fit).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["class"]});addEventListener("resize",fit);fit()})();</script>
 </body></html>
